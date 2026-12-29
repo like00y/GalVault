@@ -7,8 +7,8 @@ use serde::{Deserialize, Serialize};
 use crate::error::{CoreError, CoreResult};
 use crate::path_guard::{
     ensure_child_path, ensure_no_reparse_points_under_root, ensure_not_reparse_point,
-    is_windows_or_platform_absolute, lexical_normalize, validate_game_id,
-    validate_no_nul_or_ads_in_path,
+    expand_short_path_preserving_reparse_points, is_windows_or_platform_absolute,
+    lexical_normalize, validate_game_id, validate_no_nul_or_ads_in_path,
 };
 use crate::protocol::{
     AGENT_STATUS_FILENAME, FLUSH_ACK_FILENAME, FLUSH_SIGNAL_FILENAME, GUEST_AGENT_EXE_NAME,
@@ -46,9 +46,9 @@ impl VaultLayout {
             });
         }
         let normalized = lexical_normalize(&raw_root)?;
-        Ok(Self {
-            vault_root: normalized,
-        })
+        let expanded = expand_short_path_preserving_reparse_points(&normalized);
+        let vault_root = lexical_normalize(&expanded)?;
+        Ok(Self { vault_root })
     }
 
     /// 使用默认推荐路径 `D:\GalVaultData` 创建布局实例。
@@ -143,7 +143,7 @@ impl VaultLayout {
     pub fn profile_screenshots_dir(&self, game_id: &str) -> CoreResult<PathBuf> {
         let profile = self.profile_dir(game_id)?;
         let raw_target = profile.join("Screenshots");
-        ensure_no_reparse_points_under_root(&self.vault_root, &raw_target)?;
+        ensure_no_reparse_points_under_root(&profile, &raw_target)?;
         ensure_child_path(&profile, &raw_target)
     }
 

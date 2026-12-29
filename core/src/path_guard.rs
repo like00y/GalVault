@@ -466,6 +466,58 @@ pub fn ensure_child_path(root: &Path, candidate: &Path) -> CoreResult<PathBuf> {
     Ok(resolved_candidate)
 }
 
+/// 仅在 Windows 上展开路径中已存在前缀的 8.3 短文件名（如 `RUNNER~1` -> `runneradmin`），
+/// 使用 `GetLongPathNameW` 绝不跟随符号链接或目录联接，遇到不存在或失败时原样回退。
+pub(crate) fn expand_short_path_preserving_reparse_points(path: &Path) -> PathBuf {
+    #[cfg(windows)]
+    {
+        use std::ffi::OsString;
+        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+        use windows_sys::Win32::Storage::FileSystem::GetLongPathNameW;
+
+        fn query_long_path(existing: &Path) -> Option<PathBuf> {
+            let wide: Vec<u16> = existing
+                .as_os_str()
+                .encode_wide()
+                .chain(std::iter::once(0))
+                .collect();
+            let mut buf = vec![0u16; wide.len().max(260)];
+            loop {
+                // SAFETY: `wide` 为以 NUL 结尾的 UTF-16 路径，`buf` 为有效可写缓冲区且传入精确长度。
+                #[allow(unsafe_code)]
+                let written =
+                    unsafe { GetLongPathNameW(wide.as_ptr(), buf.as_mut_ptr(), buf.len() as u32) };
+                if written == 0 {
+                    return None;
+                }
+                let written = written as usize;
+                if written < buf.len() {
+                    return Some(PathBuf::from(OsString::from_wide(&buf[..written])));
+                }
+                buf.resize(written, 0);
+            }
+        }
+
+        let mut tail = Vec::new();
+        for cur in path.ancestors() {
+            if cur.as_os_str().is_empty() {
+                break;
+            }
+            if let Some(long_base) = query_long_path(cur) {
+                let mut out = long_base;
+                for seg in tail.into_iter().rev() {
+                    out.push(seg);
+                }
+                return out;
+            }
+            if let Some(name) = cur.file_name() {
+                tail.push(name);
+            }
+        }
+    }
+    path.to_path_buf()
+}
+
 /// 纯词法规范化路径（消解 `.` 与 `..`，剥离 `\\?\` 扩展前缀，不访问磁盘）。
 pub(crate) fn lexical_normalize(path: &Path) -> CoreResult<PathBuf> {
     let raw_lossy = path.to_string_lossy();

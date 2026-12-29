@@ -473,3 +473,68 @@ fn vault_rejects_screenshot_junctions_before_using_their_targets() {
     fs::remove_dir(staging).unwrap();
     assert!(target.is_dir());
 }
+
+#[cfg(windows)]
+#[test]
+fn vault_layout_expands_windows_short_path_without_following_junction() {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+    use std::path::PathBuf;
+    use windows_sys::Win32::Storage::FileSystem::GetShortPathNameW;
+
+    fn query_short_path(path: &std::path::Path) -> PathBuf {
+        let wide: Vec<u16> = path
+            .as_os_str()
+            .encode_wide()
+            .chain(std::iter::once(0))
+            .collect();
+        let mut buf = vec![0u16; wide.len().max(260)];
+        #[allow(unsafe_code)]
+        let written =
+            unsafe { GetShortPathNameW(wide.as_ptr(), buf.as_mut_ptr(), buf.len() as u32) };
+        if written == 0 || (written as usize) >= buf.len() {
+            return path.to_path_buf();
+        }
+        PathBuf::from(OsString::from_wide(&buf[..written as usize]))
+    }
+
+    let fixture = TestVault::new();
+    let long_vault_dir = fixture.0.root().join("LongRunnerAdminVaultDir");
+    fs::create_dir(&long_vault_dir).unwrap();
+    let short_vault_dir = query_short_path(&long_vault_dir);
+
+    let vault = VaultLayout::new(&short_vault_dir).unwrap();
+    assert_eq!(vault.root(), long_vault_dir.as_path());
+    vault.ensure_vault_dirs().unwrap();
+    assert_eq!(
+        vault.game_screenshots_dir("demo").unwrap(),
+        long_vault_dir.join("Screenshots").join("demo")
+    );
+    assert_eq!(
+        vault.profile_screenshots_dir("demo").unwrap(),
+        long_vault_dir
+            .join("Profiles")
+            .join("demo")
+            .join("Screenshots")
+    );
+
+    // 确认 GetLongPathNameW 绝不跟随根目录重解析点，Junction 仍被安全拒绝。
+    let target = fixture.0.root().join("external_target");
+    let link = fixture.0.root().join("vault_junction_root");
+    fs::create_dir(&target).unwrap();
+    let output = std::process::Command::new("cmd")
+        .args(["/C", "mklink", "/J"])
+        .arg(&link)
+        .arg(&target)
+        .output()
+        .unwrap();
+    assert!(output.status.success(), "{output:?}");
+
+    let junction_vault = VaultLayout::new(&link).unwrap();
+    assert_eq!(junction_vault.root(), link.as_path());
+    assert!(matches!(
+        junction_vault.ensure_vault_dirs(),
+        Err(CoreError::ReparsePointDetected { .. })
+    ));
+    let _ = fs::remove_dir(&link);
+}
