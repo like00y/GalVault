@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "core",
+    "apps/guest-agent",
+    "apps/host-app/src-tauri",
+]
+
+[workspace.package]
+version = "1.2.9"
+edition = "2024"
+license = "GPL-3.0-only"
+authors = ["GalVault"]
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = "warn"

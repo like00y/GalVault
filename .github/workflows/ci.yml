@@ -1,0 +1,114 @@
+name: CI (Windows Offline Checks)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Rust & Frontend Offline Verification
+    runs-on: windows-latest
+    env:
+      CARGO_TERM_COLOR: always
+      RUSTFLAGS: ""
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry & target
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+          cache: npm
+          cache-dependency-path: apps/host-app/package-lock.json
+
+      - name: Fetch locked Cargo dependencies
+        shell: pwsh
+        run: cargo fetch --locked
+
+      - name: Install frontend dependencies (locked)
+        working-directory: apps/host-app
+        shell: pwsh
+        run: npm.cmd ci --no-audit --no-fund
+
+      - name: Rust formatting check
+        shell: pwsh
+        run: cargo fmt --all -- --check
+
+      - name: Rust Clippy (deny warnings, offline)
+        shell: pwsh
+        run: cargo clippy --locked --offline --workspace --all-targets -- -D warnings
+
+      - name: Independent production mount guard test (offline)
+        shell: pwsh
+        run: cargo test --locked --offline -p galvault-core --test production_mount_guard
+
+      - name: Rust workspace offline unit & integration tests
+        shell: pwsh
+        run: cargo test --locked --offline --workspace
+
+      - name: Frontend TypeScript typecheck
+        working-directory: apps/host-app
+        shell: pwsh
+        run: npm.cmd run typecheck
+
+      - name: Frontend unit & 43 IPC contract tests
+        working-directory: apps/host-app
+        shell: pwsh
+        run: npm.cmd test
+
+      - name: Frontend production build
+        working-directory: apps/host-app
+        shell: pwsh
+        run: npm.cmd run build
+
+      - name: PowerShell 5.1 AST & build sanitization self-tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = Get-ChildItem -LiteralPath "scripts" -Recurse -Filter "*.ps1"
+          foreach ($s in $scripts) {
+              $tokens = $null; $errs = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$tokens, [ref]$errs)
+              if ($errs -and $errs.Count -gt 0) {
+                  throw "PowerShell AST error in $($s.FullName): $($errs[0].Message)"
+              }
+          }
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\build_sanitization_tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Ensure working tree remains clean
+        shell: pwsh
+        run: git diff --exit-code

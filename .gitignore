@@ -1,0 +1,57 @@
+# Rust / Cargo
+/target/
+**/target/
+
+# Windows 调试符号与安装包
+*.pdb
+*.wixpdb
+*.msi
+
+# Node / Frontend / Tauri
+node_modules/
+dist/
+.vite/
+apps/host-app/src-tauri/gen/
+apps/host-app/src-tauri/resources/*.exe
+
+# 本地运行数据、游戏本体与运行库大文件（严禁提交）
+vault/
+Vault/
+runtime-pack/cache/
+runtime-pack/dist/
+*.vhdx
+*.vhd
+*.iso
+*.7z
+*.zip
+*.rar
+
+# 本地临时文件与日志
+*.log
+*.tmp
+*.wsb
+
+# 本地配置、凭据与私钥
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+
+# 本地数据库与事务文件
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

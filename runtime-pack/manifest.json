@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    {
+      "moduleId": "vcRedistDx9",
+      "version": "14.42+DX9c-x86_x64",
+      "officialPageUrl": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist",
+      "downloadUrl": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "expectedSha256": null,
+      "requireAuthenticode": true,
+      "archiveFormat": "sandboxInstaller",
+      "rawFileName": "vc_redist.x64.exe",
+      "additionalAssets": [
+        {
+          "downloadUrl": "https://aka.ms/vs/17/release/vc_redist.x86.exe",
+          "expectedSha256": null,
+          "requireAuthenticode": true,
+          "archiveFormat": "sandboxInstaller",
+          "extractSubdir": null,
+          "rawFileName": "vc_redist.x86.exe"
+        },
+        {
+          "downloadUrl": "https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe",
+          "expectedSha256": null,
+          "requireAuthenticode": true,
+          "archiveFormat": "sandboxInstaller",
+          "extractSubdir": null,
+          "rawFileName": "directx_Jun2010_redist.exe"
+        }
+      ],
+      "silentInstallArgs": ["/install", "/quiet", "/norestart"],
+      "keySentinelFiles": ["vcruntime140.dll", "msvcp140.dll"],
+      "verificationNote": "微软官方 x64/x86 双架构 VC++ 运行库与 DirectX 9.0c (June 2010) 官方直链，全部强制通过 WinVerifyTrust 验证微软数字签名，并在单实例一次性断网沙盒内静默提取 x86/x64 核心 DLL 后锁定 .galvault_receipt.json 哈希回执"
+    },
+    {
+      "moduleId": "dotNetXna",
+      "version": "8.0.11-Desktop-x86_x64",
+      "officialPageUrl": "https://dotnet.microsoft.com/en-us/download/dotnet/8.0",
+      "downloadUrl": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.11/windowsdesktop-runtime-8.0.11-win-x64.zip",
+      "expectedSha256": "869bd9b98e383f8901fa773f2ade92b883ea7869718caebf8fa4138d0db70b8f",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "rawFileName": null,
+      "additionalAssets": [
+        {
+          "downloadUrl": "https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/8.0.11/windowsdesktop-runtime-8.0.11-win-x86.zip",
+          "expectedSha256": "bca49471d453228a895403fd94b21d4b4983259a3489d282641c11f7879ca044",
+          "requireAuthenticode": false,
+          "archiveFormat": "zip",
+          "extractSubdir": "x86",
+          "rawFileName": null
+        }
+      ],
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["dotnet.exe", "hostfxr.dll"],
+      "verificationNote": "微软官方 .NET Desktop Runtime 免安装归档，提供 x64 与 x86 的 WinForms/WPF 运行时。核验归档 SHA-256 与 dotnet.exe 的微软数字签名后锁定哈希回执。沙盒按架构设置 DOTNET_ROOT_X64、DOTNET_ROOT_X86 和 PATH。"
+    },
+    {
+      "moduleId": "lavFilters",
+      "version": "0.79.2",
+      "officialPageUrl": "https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2",
+      "downloadUrl": "https://github.com/Nevcairiel/LAVFilters/releases/download/0.79.2/LAVFilters-0.79.2-x64.zip",
+      "expectedSha256": "b48b8d1cff22cdf5ad0730aefc53c595aa4068cd76649725b5b008d1dd073c02",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "extractSubdir": "x64",
+      "rawFileName": null,
+      "additionalAssets": [
+        {
+          "downloadUrl": "https://github.com/Nevcairiel/LAVFilters/releases/download/0.79.2/LAVFilters-0.79.2-x86.zip",
+          "expectedSha256": "489fa876fd160f7ebaf7f0f3d776bac37e510ca8db1a051ce604eea08b2cebae",
+          "requireAuthenticode": false,
+          "archiveFormat": "zip",
+          "extractSubdir": "x86",
+          "rawFileName": null
+        }
+      ],
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["LAVVideo.ax", "LAVAudio.ax", "LAVSplitter.ax"],
+      "verificationNote": "Nevcairiel/LAVFilters 官方 GitHub Release x64 与 x86 ZIP（x86 包 10900989 字节），核验精确 SHA-256 后分目录解压，检查各架构的核心滤镜和配套 DLL 并锁定哈希回执。"
+    },
+    {
+      "moduleId": "localeEmulator",
+      "version": "2.5.0.1",
+      "officialPageUrl": "https://github.com/xupefei/Locale-Emulator/releases/tag/v2.5.0.1",
+      "downloadUrl": "https://github.com/xupefei/Locale-Emulator/releases/download/v2.5.0.1/Locale.Emulator.2.5.0.1.zip",
+      "expectedSha256": "808ff584426d52cc775ad6406da00622f454be95bd4c8fbca42eef4b7235ad5c",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "rawFileName": null,
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["LEProc.exe", "LoaderDll.dll", "LocaleEmulator.dll"],
+      "verificationNote": "固定版本官方发行包，核验 SHA-256 与转区必需文件。沙盒将组件复制到本地可写目录并生成 LEConfig.xml，供 32 位（x86）游戏启用日语转区。"
+    },
+    {
+      "moduleId": "notoCjkJpFonts",
+      "version": "2.004",
+      "officialPageUrl": "https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004",
+      "downloadUrl": "https://github.com/notofonts/noto-cjk/releases/download/Sans2.004/06_NotoSansCJKjp.zip",
+      "expectedSha256": "bf5b26feb83ee02533d4eb4a127bd90ed9d42bdd7ca7cb6e4030b2f21ef55cc5",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "rawFileName": null,
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["NotoSansCJKjp-Regular.otf"],
+      "verificationNote": "Google/Adobe notofonts/noto-cjk 官方日文字体包，强制核验精确 SHA-256 指纹，宿主机纯静态解压提取 OTF 字体文件，供沙盒内 AddFontResourceW 毫秒级挂载并锁定哈希回执"
+    },
+    {
+      "moduleId": "openAlSoft",
+      "version": "1.24.3",
+      "officialPageUrl": "https://github.com/kcat/openal-soft/releases/tag/1.24.3",
+      "downloadUrl": "https://github.com/kcat/openal-soft/releases/download/1.24.3/openal-soft-1.24.3-bin.zip",
+      "expectedSha256": "03c8c0c0bcdba9d3fb54b0d3c2f9a565f81b3e2a19a538dd394f9b8cb6caaa22",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "rawFileName": null,
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["OpenAL32.dll"],
+      "verificationNote": "kcat/openal-soft 官方 GitHub Release 预编译包，核验 SHA-256 后从 Win64 与 Win32 分别提取 OpenAL32.dll，校验 PE 位数并锁定哈希回执。沙盒补齐对应系统目录，游戏仅注入匹配架构的 PATH。"
+    },
+    {
+      "moduleId": "sevenZipCli",
+      "version": "26.06",
+      "officialPageUrl": "https://github.com/ip7z/7zip/releases/tag/26.06",
+      "downloadUrl": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+      "expectedSha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+      "requireAuthenticode": false,
+      "archiveFormat": "sandboxInstaller",
+      "rawFileName": null,
+      "silentInstallArgs": ["/S"],
+      "keySentinelFiles": ["7z.exe"],
+      "verificationNote": "ip7z/7zip 官方 GitHub Release 发行包，强制核验精确 SHA-256 指纹并在一次性断网沙盒内静默提取命令行组件，锁定 .galvault_receipt.json"
+    },
+    {
+      "moduleId": "adoptiumOpenJdk",
+      "version": "21.0.5+11",
+      "officialPageUrl": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.5%2B11",
+      "downloadUrl": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.5%2B11/OpenJDK21U-jre_x64_windows_hotspot_21.0.5_11.zip",
+      "expectedSha256": "1749b36cfac273cee11802bf3e90caada5062de6a3fef1a3814c0568b25fd654",
+      "requireAuthenticode": false,
+      "archiveFormat": "zip",
+      "rawFileName": null,
+      "silentInstallArgs": [],
+      "keySentinelFiles": ["bin/java.exe", "bin/javaw.exe"],
+      "verificationNote": "Eclipse Adoptium Temurin 21 LTS 官方绿色 JRE 压缩包，强制核验官方精确 SHA-256 指纹，安全防穿越解压并锁定 .galvault_receipt.json"
+    },
+    {
+      "moduleId": "rpgMakerXpRtp",
+      "version": "1.03",
+      "officialPageUrl": "https://rpgmakerofficial.com/support/rtp/",
+      "downloadUrl": "https://cdn.tkool.jp/updata/rtp/xp_rtp103.zip",
+      "expectedSha256": "96f00a114c541f527171b4f581cba1b3aa321468e3417e68e6cd6edecb95736f",
+      "requireAuthenticode": false,
+      "archiveFormat": "sandboxInstaller",
+      "rawFileName": null,
+      "silentInstallArgs": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"],
+      "keySentinelFiles": ["001-Blue01.png"],
+      "verificationNote": "从日本官方 CDN 直链下载，精确核验 64 位十六进制 SHA-256 后，在一次性断网沙盒内静默拆解 Inno Setup 安装包，剔除脚本与可执行残留后入库。支持离线导入，未匹配官方哈希的本地包标为未验证。"
+    },
+    {
+      "moduleId": "rpgMakerVxRtp",
+      "version": "2.02",
+      "officialPageUrl": "https://rpgmakerofficial.com/support/rtp/",
+      "downloadUrl": "https://cdn.tkool.jp/updata/rtp/vx_rtp202.zip",
+      "expectedSha256": "ac668cd1ea09abd6fcd66fc67f8203a2ae8a0c4e696389241549973dcdde42d0",
+      "requireAuthenticode": false,
+      "archiveFormat": "sandboxInstaller",
+      "rawFileName": null,
+      "silentInstallArgs": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"],
+      "keySentinelFiles": ["Window.png"],
+      "verificationNote": "从日本官方 CDN 直链下载，精确核验 64 位十六进制 SHA-256 后，在一次性断网沙盒内静默拆解 Inno Setup 安装包，剔除脚本与可执行残留后入库。支持离线导入，未匹配官方哈希的本地包标为未验证。"
+    },
+    {
+      "moduleId": "rpgMakerVxAceRtp",
+      "version": "1.00",
+      "officialPageUrl": "https://rpgmakerofficial.com/support/rtp/",
+      "downloadUrl": "https://cdn.tkool.jp/updata/rtp/vxace_rtp100.zip",
+      "expectedSha256": "b3dad56dc143ed3ccd911f73a706a5707484e70c89dca67a55a70c3fabe00730",
+      "requireAuthenticode": false,
+      "archiveFormat": "sandboxInstaller",
+      "rawFileName": null,
+      "silentInstallArgs": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-"],
+      "keySentinelFiles": ["Window.png"],
+      "verificationNote": "从日本官方 CDN 直链下载，精确核验 64 位十六进制 SHA-256 后，在一次性断网沙盒内静默拆解 Inno Setup 安装包，剔除脚本与可执行残留后入库。支持离线导入，未匹配官方哈希的本地包标为未验证。"
+    }
+  ]
+}

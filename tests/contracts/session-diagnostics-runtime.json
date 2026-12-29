@@ -1,0 +1,56 @@
+{
+  "stopping": {
+    "gameId": "gv-stella-echo",
+    "sandboxId": "sandbox-a",
+    "phase": "stopping",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "elapsedSeconds": 12
+  },
+  "patchSession": {
+    "gameId": "gv-stella-echo",
+    "sandboxId": "sandbox-b",
+    "phase": "running",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "elapsedSeconds": 0,
+    "taskKind": "patchGame",
+    "taskTitle": "隔离打补丁"
+  },
+  "minimalDiagnostics": {
+    "fontsLoadedCount": 0,
+    "registryKeysCaptured": 0,
+    "screenshotsSyncedCount": 0,
+    "phaseTimingsMs": {
+      "runtimeSetupMs": 0, "bridgeSetupMs": 0, "registryImportMs": 0,
+      "gameRunMs": 0, "flushArchiveMs": 0, "totalMs": 0
+    }
+  },
+  "emptyResultsInput": { "runtimeResults": [] },
+  "diagnosticsWithExit": {
+    "peArch": "x64",
+    "runtimeResults": [{ "component": "lavFilters", "status": "skipped", "elapsedMs": 0 }],
+    "fontsLoadedCount": 0,
+    "leStatus": "disabled",
+    "registryKeysCaptured": 0,
+    "screenshotsSyncedCount": 0,
+    "exitCode": 0,
+    "phaseTimingsMs": {
+      "runtimeSetupMs": 0, "bridgeSetupMs": 0, "registryImportMs": 0,
+      "gameRunMs": 15, "flushArchiveMs": 0, "totalMs": 15
+    }
+  },
+  "runtime": {
+    "moduleId": "lavFilters",
+    "displayName": "LAV Filters",
+    "description": "解码器",
+    "subdirName": "lav_filters",
+    "installed": true,
+    "version": "0.79.2",
+    "officialSourceUrl": "https://github.com/Nevcairiel/LAVFilters/releases/tag/0.79.2",
+    "manifestExpectedSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "installedSourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "requiresManualImport": false,
+    "installedBytes": 1024,
+    "verificationState": "corrupted",
+    "needsDualArchUpgrade": false
+  }
+}

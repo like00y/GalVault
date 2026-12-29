@@ -1,0 +1,30 @@
+{
+  "storageModes": [
+    { "kind": "managedInVault" },
+    { "kind": "externalReference", "rootDir": "C:\\Contract\\Demo" }
+  ],
+  "securityStatuses": [
+    { "kind": "clean" },
+    { "kind": "networkingEnabled" },
+    { "kind": "suspiciousAlert", "count": 1 }
+  ],
+  "saveSlots": [
+    { "kind": "appDataRoaming" },
+    { "kind": "appDataLocal" },
+    { "kind": "appDataLocalLow" },
+    { "kind": "documents" },
+    { "kind": "savedGames" },
+    { "kind": "localSaveSubdir", "relativePath": "Save" }
+  ],
+  "directoryTargets": [
+    { "kind": "vaultRoot" },
+    { "kind": "runtimePackDir" },
+    { "kind": "gameDir", "gameId": "gv-stella-echo" },
+    { "kind": "gameSnapshotsDir", "gameId": "gv-stella-echo" },
+    { "kind": "gameScreenshotsDir", "gameId": "gv-stella-echo" }
+  ],
+  "invalidDirectoryTargets": [
+    { "kind": "vaultRoot", "gameId": "gv-stella-echo" },
+    { "kind": "gameDir", "gameId": "gv-stella-echo", "path": "Demo" }
+  ]
+}

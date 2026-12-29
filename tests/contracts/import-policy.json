@@ -1,0 +1,36 @@
+{
+  "newImport": {
+    "sourceFolderPath": "C:\\Contract\\Demo",
+    "title": "新导入",
+    "exeRelativePath": "Game.exe",
+    "storageMode": "managedInVault",
+    "policy": { "gpuMode": "softwareOnly" }
+  },
+  "explicitEmpty": {
+    "sourceFolderPath": "C:\\Contract\\Demo",
+    "title": "全部取消",
+    "exeRelativePath": "Game.exe",
+    "storageMode": "externalReference",
+    "policy": { "enabledRuntimeModules": [] }
+  },
+  "legacyCpu": {
+    "sourceFolderPath": "C:\\Contract\\Demo",
+    "title": "旧版导入",
+    "exeRelativePath": "Game.exe",
+    "storageMode": "managedInVault",
+    "policy": { "gpuMode": "cpu" }
+  },
+  "oldProfile": {
+    "gameId": "gv-old",
+    "serialCode": "GV-001",
+    "title": "旧档案",
+    "storageMode": { "kind": "managedInVault" },
+    "exeRelativePath": "Game.exe",
+    "tags": [],
+    "isFavorite": false,
+    "policy": { "gpuMode": "softwareOnly" },
+    "totalPlaySeconds": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "securityStatus": { "kind": "clean" }
+  }
+}

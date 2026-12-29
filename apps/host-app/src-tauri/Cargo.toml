@@ -1,0 +1,60 @@
+[package]
+name = "galvault-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "GalVault 宿主机安全沙盒桌面端后端核心"
+
+[lib]
+name = "galvault_host"
+path = "src/lib.rs"
+
+[[bin]]
+name = "galvault-host"
+path = "src/main.rs"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+serde_json.workspace = true
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+galvault-core = { path = "../../../core" }
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-ico", "image-png"] }
+serde.workspace = true
+serde_json.workspace = true
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "process"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+base64 = "0.22"
+flate2 = "1.0"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "native-tls"] }
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Gdi",
+    "Win32_Security_WinTrust",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+galvault-core = { path = "../../../core", features = ["test-isolation-paths"] }
+
+[lints]
+workspace = true

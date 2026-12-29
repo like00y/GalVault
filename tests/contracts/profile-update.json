@@ -1,0 +1,16 @@
+{
+  "set": {
+    "gameId": "gv-stella-echo",
+    "notes": "第二章",
+    "policy": { "memoryMb": 8192 }
+  },
+  "preserve": {
+    "gameId": "gv-stella-echo",
+    "policy": { "gameDirReadOnly": false }
+  },
+  "clear": {
+    "gameId": "gv-stella-echo",
+    "notes": null,
+    "policy": { "memoryMb": null }
+  }
+}

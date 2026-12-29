@@ -1,0 +1,52 @@
+{
+  "extract": {
+    "stagingId": "stage-relay",
+    "relativePath": "内层\\光盘.bak",
+    "actionKind": "extractArchive",
+    "password": " 本层密码 "
+  },
+  "installText": {
+    "stagingId": "stage-relay",
+    "relativePath": "安装\\setup.exe",
+    "actionKind": "runInstaller",
+    "installerArgs": "/S /D=\"C:\\Demo Game\""
+  },
+  "installList": {
+    "stagingId": "stage-relay",
+    "relativePath": "安装\\setup.exe",
+    "actionKind": "runInstaller",
+    "password": null,
+    "installerArgs": ["/S", "/D=C:\\Demo Game"]
+  },
+  "result": {
+    "stagingId": "stage-relay",
+    "sourcePath": "C:\\Contract\\套娃.7z",
+    "sourceKind": "archive",
+    "suggestedTitle": "套娃",
+    "exeCandidates": ["安装\\setup.exe"],
+    "detectedRtp": null,
+    "engineDetection": null,
+    "nestedArchiveCandidates": [
+      {
+        "relativePath": "内层\\光盘.bak",
+        "kind": "extractArchive",
+        "detectedFormat": "iso",
+        "disguisedExtension": true,
+        "partCount": 1,
+        "sizeBytes": 524288000
+      }
+    ],
+    "nestedInstallerCandidates": [
+      {
+        "relativePath": "安装\\setup.exe",
+        "kind": "runInstaller",
+        "detectedFormat": "exe",
+        "disguisedExtension": false,
+        "partCount": 3,
+        "sizeBytes": 262144000
+      }
+    ],
+    "relayDepth": 1,
+    "maxRelayDepth": 5
+  }
+}

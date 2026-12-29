@@ -1,0 +1,64 @@
+{
+  "stageText": {
+    "sourcePath": "C:\\Contract\\Demo-setup.exe",
+    "installerArgs": "/S /D=\"C:\\Demo Game\""
+  },
+  "stageList": {
+    "sourcePath": "C:\\Contract\\Demo-setup.exe",
+    "installerArgs": ["/S", "/D=C:\\Demo Game"]
+  },
+  "patch": {
+    "gameId": "gv-stella-echo",
+    "patchSourcePath": "C:\\Contract\\Patch.exe",
+    "archivePassword": null,
+    "installerArgs": "/S /D=\"C:\\Demo Game\"",
+    "useLocaleEmulator": false
+  },
+  "archivePatch": {
+    "gameId": "gv-stella-echo",
+    "patchSourcePath": "C:\\Contract\\Patch.zip",
+    "archivePassword": "demo"
+  },
+  "finalize": {
+    "stagingId": "stage-demo",
+    "title": "示例",
+    "exeRelativePath": "Demo\\Game.exe",
+    "deleteOriginalSource": true
+  },
+  "result": {
+    "gameId": "gv-demo",
+    "serialCode": "GV-005",
+    "title": "示例",
+    "storageMode": { "kind": "managedInVault" },
+    "exeRelativePath": "Demo\\Game.exe",
+    "coverImagePath": null,
+    "iconPngBase64": null,
+    "themeColorHex": null,
+    "tags": [],
+    "isFavorite": false,
+    "policy": {
+      "gpuMode": "autoVgpu",
+      "networkMode": "disabled",
+      "allowClipboard": false,
+      "allowAudioInput": false,
+      "allowVideoInput": false,
+      "gameDirReadOnly": false,
+      "useLocaleEmulator": false,
+      "autoSnapshotOnExit": true,
+      "enabledRuntimeModules": ["vcRedistDx9", "lavFilters", "notoCjkJpFonts", "openAlSoft"],
+      "launchArgs": [],
+      "memoryMb": null,
+      "localSaveSubdirs": []
+    },
+    "detectedRtp": null,
+    "totalPlaySeconds": 0,
+    "lastPlayedAt": null,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "securityStatus": { "kind": "clean" },
+    "playStatus": "unplayed",
+    "notes": null,
+    "detectedEngine": null,
+    "sourceDeleted": false,
+    "sourceDeleteWarning": "原包被占用"
+  }
+}
