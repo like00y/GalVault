@@ -55,6 +55,11 @@ impl IsolatedTestEnv {
         let vault_root = base_dir.join("vault");
         fs::create_dir_all(&vault_root).expect("创建临时测试 Vault 根应成功");
         let vault = VaultLayout::new(&vault_root).expect("初始化测试 VaultLayout 应成功");
+        let base_dir = vault
+            .root()
+            .parent()
+            .expect("测试 Vault 根目录必有父目录")
+            .to_path_buf();
         vault
             .ensure_vault_dirs()
             .expect("创建测试 Vault 子目录应成功");
