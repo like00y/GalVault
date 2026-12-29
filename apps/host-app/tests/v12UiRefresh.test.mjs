@@ -66,8 +66,20 @@ test("未知沙盒先普通重核，弹窗默认不勾选且仅提交用户选�
   assert.deepEqual(boxes.map(node => node.props.value), ["甲", "乙"]);
   assert.ok(boxes.every(({ props }) => !props.checked && !props.defaultChecked));
   const form = nodes(dialog, node => node.type === "form")[0];
-  t.mock.method(globalThis, "FormData", function (selected) {
-    this.getAll = name => name === "sandboxId" ? selected : [];
+  const originalFormDataDescriptor = Object.getOwnPropertyDescriptor(globalThis, "FormData");
+  t.after(() => {
+    if (originalFormDataDescriptor) {
+      Object.defineProperty(globalThis, "FormData", originalFormDataDescriptor);
+    } else {
+      delete globalThis.FormData;
+    }
+  });
+  Object.defineProperty(globalThis, "FormData", {
+    configurable: true,
+    writable: true,
+    value: function MockFormData(selected) {
+      this.getAll = name => (name === "sandboxId" ? selected : []);
+    },
   });
   const submit = selected => form.props.onSubmit({ preventDefault() {}, currentTarget: selected });
   submit([]);
