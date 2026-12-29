@@ -701,7 +701,7 @@ fn decode_dib_with_budget(dib: &[u8], budget: &mut IconBudget) -> Option<(u32, u
     let has_nonzero_alpha_32 = if bit_count == 32 {
         (0..h_usize).any(|row| {
             let row_slice = &xor_data[row * xor_stride..row * xor_stride + w_usize * 4];
-            row_slice.chunks_exact(4).any(|bgra| bgra[3] != 0)
+            row_slice.as_chunks::<4>().0.iter().any(|bgra| bgra[3] != 0)
         })
     } else {
         false
@@ -887,8 +887,8 @@ fn decode_png_with_budget(png: &[u8], budget: &mut IconBudget) -> Option<(u32, u
                 if !plte.is_empty() || chunk_data.len() > 256 * 3 {
                     return None;
                 }
-                for rgb in chunk_data.chunks_exact(3) {
-                    plte.push([rgb[0], rgb[1], rgb[2]]);
+                for &rgb in chunk_data.as_chunks::<3>().0 {
+                    plte.push(rgb);
                 }
             }
             b"tRNS" => {
@@ -1127,8 +1127,7 @@ pub fn compute_dominant_theme_hex(rgba: &[u8]) -> Option<String> {
     let mut neutral_rgb = [0.0_f64; 3];
     let mut any_opaque_count = 0usize;
 
-    for px in rgba.chunks_exact(4) {
-        let (r, g, b, a) = (px[0], px[1], px[2], px[3]);
+    for &[r, g, b, a] in rgba.as_chunks::<4>().0 {
         if a < 80 {
             continue;
         }
@@ -1567,16 +1566,20 @@ fn decode_ini_bytes_to_ascii_friendly(raw: &[u8]) -> String {
     if raw.len() >= 2 && raw[0] == 0xFF && raw[1] == 0xFE {
         // UTF-16LE BOM
         let units: Vec<u16> = raw[2..]
-            .chunks_exact(2)
-            .map(|c| u16::from_le_bytes([c[0], c[1]]))
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|&c| u16::from_le_bytes(c))
             .collect();
         return String::from_utf16_lossy(&units);
     }
     if raw.len() >= 2 && raw[0] == 0xFE && raw[1] == 0xFF {
         // UTF-16BE BOM
         let units: Vec<u16> = raw[2..]
-            .chunks_exact(2)
-            .map(|c| u16::from_be_bytes([c[0], c[1]]))
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|&c| u16::from_be_bytes(c))
             .collect();
         return String::from_utf16_lossy(&units);
     }

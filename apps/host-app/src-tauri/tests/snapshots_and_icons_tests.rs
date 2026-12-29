@@ -914,22 +914,22 @@ fn t03_zero_exec_pe_icon_and_theme_extraction_covers_png_dib_and_system_exe() {
     // 3A. 构造同时包含 32x32 蓝色 DIB 帧与 256x256 珊瑚暖红内嵌 PNG 帧的合成 PE：
     // 验证提取器优先选择最高分辨率 256x256 PNG 帧，并准确算出暖红色系 #RRGGBB 主色调
     let mut small_blue_rgba = vec![0u8; 32 * 32 * 4];
-    for px in small_blue_rgba.chunks_exact_mut(4) {
-        px.copy_from_slice(&[30, 100, 230, 255]);
+    for px in small_blue_rgba.as_chunks_mut::<4>().0 {
+        *px = [30, 100, 230, 255];
     }
     let dib_32_blue = build_32bit_bgra_dib(32, &small_blue_rgba);
 
     let mut hd_coral_rgba = vec![0u8; 256 * 256 * 4];
-    for (idx, px) in hd_coral_rgba.chunks_exact_mut(4).enumerate() {
+    for (idx, px) in hd_coral_rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
         // 混入少量透明边缘与纯黑纯白高光噪点，验证主色调算法抗干扰能力
         if idx % 17 == 0 {
-            px.copy_from_slice(&[0, 0, 0, 0]);
+            *px = [0, 0, 0, 0];
         } else if idx % 29 == 0 {
-            px.copy_from_slice(&[5, 5, 5, 255]); // 极端死黑
+            *px = [5, 5, 5, 255]; // 极端死黑
         } else if idx % 31 == 0 {
-            px.copy_from_slice(&[252, 252, 252, 255]); // 极端纯白
+            *px = [252, 252, 252, 255]; // 极端纯白
         } else {
-            px.copy_from_slice(&[235, 68, 90, 255]); // 珊瑚绯红主体
+            *px = [235, 68, 90, 255]; // 珊瑚绯红主体
         }
     }
     let png_256_coral = encode_rgba_png_deflate(256, 256, &hd_coral_rgba).unwrap();
@@ -1121,8 +1121,8 @@ fn t04_rpg_maker_multicodec_rtp_detection_import_auto_extract_and_refresh_visual
 
     // 现在为该游戏写入带高清 PNG 图标的 PE，并补齐本地完整 RTP 核心素材目录，调用 refresh_game_visuals 验证动态刷新！
     let mut icon_rgba = vec![0u8; 64 * 64 * 4];
-    for px in icon_rgba.chunks_exact_mut(4) {
-        px.copy_from_slice(&[168, 85, 247, 255]); // 紫晶色
+    for px in icon_rgba.as_chunks_mut::<4>().0 {
+        *px = [168, 85, 247, 255]; // 紫晶色
     }
     let png_64 = encode_rgba_png_deflate(64, 64, &icon_rgba).unwrap();
     let pe_with_purple_icon = build_synthetic_pe64_with_icons(&[TestIconEntry {

@@ -1216,8 +1216,10 @@ fn validated_reg_body(raw: &[u8]) -> Result<String, String> {
         return Err("UTF-16 LE 字节数不完整".to_string());
     }
     let units: Vec<_> = encoded
-        .chunks_exact(2)
-        .map(|p| u16::from_le_bytes([p[0], p[1]]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|&p| u16::from_le_bytes(p))
         .collect();
     let decoded = String::from_utf16(&units).map_err(|e| format!("UTF-16 LE 编码损坏：{e}"))?;
     let Some((header, body)) = decoded.split_once('\n') else {

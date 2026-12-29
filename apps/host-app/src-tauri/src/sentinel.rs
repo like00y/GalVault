@@ -780,8 +780,10 @@ pub(crate) fn open_save_zip(mut file: File) -> Result<ZipArchive<impl Read + See
             let mut lengths = [0; 6];
             file.read_exact(&mut lengths)?;
             let variable: i64 = lengths
-                .chunks_exact(2)
-                .map(|pair| i64::from(u16::from_le_bytes([pair[0], pair[1]])))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|&pair| i64::from(u16::from_le_bytes(pair)))
                 .sum();
             file.seek_relative(12 + variable)?;
         }
